@@ -8,7 +8,13 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from doc_tooling import LOCAL_LINK_RE, REPO_ROOT, parse_frontmatter, read_text
+from doc_tooling import (
+    LOCAL_LINK_RE,
+    REPO_ROOT,
+    find_markdown_table_row,
+    parse_frontmatter,
+    read_text,
+)
 
 
 MAX_AGENTS_WORDS = 400
@@ -152,10 +158,6 @@ def relative(path: Path) -> str:
     return str(path.relative_to(REPO_ROOT))
 
 
-def discover_markdown_files(directory: str) -> list[Path]:
-    return sorted((REPO_ROOT / directory).glob("*.md"))
-
-
 def discover_actual_specs() -> list[Path]:
     spec_dir = REPO_ROOT / "docs/product-specs"
     return sorted(
@@ -221,7 +223,10 @@ def validate_date(value: str, label: str, path: Path, errors: list[str]) -> None
     if not DATE_RE.match(value):
         fail(f"{relative(path)}: {label} must use YYYY-MM-DD", errors)
         return
-    datetime.strptime(value, "%Y-%m-%d")
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        fail(f"{relative(path)}: {label} is not a real calendar date", errors)
 
 
 def validate_timestamp(value: str, label: str, path: Path, errors: list[str], allow_tbd: bool = False) -> None:
@@ -230,7 +235,10 @@ def validate_timestamp(value: str, label: str, path: Path, errors: list[str], al
     if not TIMESTAMP_RE.match(value):
         fail(f"{relative(path)}: {label} must use YYYY-MM-DD HH:MM", errors)
         return
-    datetime.strptime(value, "%Y-%m-%d %H:%M")
+    try:
+        datetime.strptime(value, "%Y-%m-%d %H:%M")
+    except ValueError:
+        fail(f"{relative(path)}: {label} is not a real timestamp", errors)
 
 
 def validate_review_freshness(path: Path, metadata: dict[str, str], warnings: list[str], strict: bool, errors: list[str]) -> None:
@@ -289,16 +297,22 @@ def check_agents_size(errors: list[str]) -> None:
 
 
 def validate_index_rows(index_path: Path, docs: list[Path], metadata_by_path: dict[Path, dict[str, str]], errors: list[str]) -> None:
-    text = read_text(index_path)
     for doc_path in docs:
-        link = f"[{doc_path.name}]({doc_path.name})"
-        if link not in text:
+        row = find_markdown_table_row(index_path, doc_path.name)
+        if not row:
             fail(f"{relative(index_path)}: missing index row for {relative(doc_path)}", errors)
             continue
+
         branch = metadata_by_path[doc_path].get("Primary Branch")
-        if branch and branch not in text:
+        if branch and branch not in row:
             fail(
                 f"{relative(index_path)}: row for {doc_path.name} does not show branch `{branch}`",
+                errors,
+            )
+        plan_target = metadata_by_path[doc_path].get("Primary Plan")
+        if plan_target and Path(plan_target).name not in row:
+            fail(
+                f"{relative(index_path)}: row for {doc_path.name} does not show linked plan `{Path(plan_target).name}`",
                 errors,
             )
 
@@ -359,6 +373,13 @@ def validate_workstream_doc(
     if Path(plan_target).name not in body:
         fail(
             f"{relative(path)}: document body must reference the linked plan `{Path(plan_target).name}`",
+            errors,
+        )
+
+    linked_plan_fragment = "exec-plans/completed/" if "completed/" in plan_target else "exec-plans/active/"
+    if linked_plan_fragment not in plan_target:
+        fail(
+            f"{relative(path)}: Primary Plan must point into docs/exec-plans/active or docs/exec-plans/completed",
             errors,
         )
 

@@ -49,6 +49,19 @@ def replace_frontmatter(text: str, metadata: dict[str, str]) -> str:
     return build_frontmatter(metadata) + body.rstrip() + "\n"
 
 
+def update_last_reviewed(path: Path, today: str) -> bool:
+    text = read_text(path)
+    try:
+        metadata, _ = parse_frontmatter(text)
+    except ValueError:
+        return False
+    if metadata.get("Last Reviewed") == today:
+        return False
+    metadata["Last Reviewed"] = today
+    write_text(path, replace_frontmatter(text, metadata))
+    return True
+
+
 def slugify(value: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
     return slug or "workstream"
@@ -81,9 +94,21 @@ def git_is_clean(repo_root: Path = REPO_ROOT) -> bool:
     return not result.stdout.strip()
 
 
-def insert_markdown_table_row(index_path: Path, row: str, key: str) -> bool:
+def git_branch_exists(branch: str, repo_root: Path = REPO_ROOT) -> bool:
+    result = subprocess.run(
+        ["git", "show-ref", "--verify", "--quiet", f"refs/heads/{branch}"],
+        cwd=repo_root,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
+def insert_markdown_table_row(index_path: Path, row: str, key: str, match_text: str | None = None) -> bool:
     text = read_text(index_path)
-    if key in text:
+    row_match = match_text or f"[{key}]({key})"
+    if row_match in text:
         return False
 
     lines = text.splitlines()
@@ -98,6 +123,14 @@ def insert_markdown_table_row(index_path: Path, row: str, key: str) -> bool:
     lines.insert(last_table_line + 1, row)
     write_text(index_path, "\n".join(lines) + "\n")
     return True
+
+
+def find_markdown_table_row(index_path: Path, key: str) -> str | None:
+    row_link = f"[{key}]({key})"
+    for line in read_text(index_path).splitlines():
+        if line.startswith("|") and row_link in line:
+            return line
+    return None
 
 
 def replace_text_across_markdown(old: str, new: str, repo_root: Path = REPO_ROOT) -> list[Path]:
@@ -125,4 +158,4 @@ def append_debt_row(
         f"| {debt} | {why_it_exists} | {impact} | {priority} | "
         f"{owner} | {resolution_path} | {linked_plan} |"
     )
-    insert_markdown_table_row(debt_path, row, debt)
+    insert_markdown_table_row(debt_path, row, debt, match_text=f"| {debt} |")

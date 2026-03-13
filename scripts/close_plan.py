@@ -15,6 +15,7 @@ from doc_tooling import (
     read_text,
     replace_frontmatter,
     replace_text_across_markdown,
+    update_last_reviewed,
     write_text,
 )
 
@@ -87,6 +88,8 @@ def main() -> int:
         raise SystemExit("close_plan.py only accepts plans from docs/exec-plans/active.")
 
     completed_path = active_path.parent.parent / "completed" / active_path.name
+    if completed_path.exists():
+        raise SystemExit(f"Completed plan already exists: {completed_path}")
     today, timestamp = now_strings()
     final_status = STATUS_MAP[args.status]
 
@@ -111,6 +114,9 @@ def main() -> int:
     old_fragment = f"exec-plans/active/{active_path.name}"
     new_fragment = f"exec-plans/completed/{active_path.name}"
     changed_paths = replace_text_across_markdown(old_fragment, new_fragment, REPO_ROOT)
+    for path in changed_paths:
+        if path.suffix == ".md":
+            update_last_reviewed(path, today)
 
     if args.debt_title:
         append_debt_row(
@@ -123,6 +129,7 @@ def main() -> int:
             resolution_path=args.debt_resolution,
             linked_plan=f"[{active_path.name}](completed/{active_path.name})",
         )
+        update_last_reviewed(REPO_ROOT / "docs/exec-plans/tech-debt-tracker.md", today)
 
     print(f"Closed plan: {completed_path.relative_to(REPO_ROOT)}")
     if changed_paths:

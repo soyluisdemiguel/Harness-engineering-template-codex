@@ -5,14 +5,15 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
-from pathlib import Path
 
 from doc_tooling import (
     REPO_ROOT,
+    git_branch_exists,
     git_is_clean,
     insert_markdown_table_row,
     now_strings,
     slugify,
+    update_last_reviewed,
     write_text,
 )
 
@@ -66,6 +67,11 @@ def ensure_clean_worktree(allow_dirty: bool) -> None:
         "Refusing to scaffold a new workstream with a dirty worktree. "
         "Commit or stash changes first, or rerun with --allow-dirty."
     )
+
+
+def ensure_branch_available(branch: str) -> None:
+    if git_branch_exists(branch, REPO_ROOT):
+        raise SystemExit(f"Branch already exists locally: {branch}")
 
 
 def build_spec(
@@ -301,6 +307,7 @@ def main() -> int:
 
     slug = args.slug or slugify(args.title)
     branch = args.branch or f"codex/{slug}"
+    ensure_branch_available(branch)
     today, timestamp = now_strings()
     plan_file_name = f"{today}-{timestamp[-5:].replace(':', '')}-{slug}.md"
 
@@ -356,6 +363,7 @@ def main() -> int:
         f"[../exec-plans/active/{plan_file_name}](../exec-plans/active/{plan_file_name}) |"
     )
     insert_markdown_table_row(index_path, index_row, spec_path.name)
+    update_last_reviewed(index_path, today)
 
     print(f"Created branch: {branch}")
     print(f"Created spec: {spec_path.relative_to(REPO_ROOT)}")
