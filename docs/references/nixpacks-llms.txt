@@ -1,9 +1,9 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-13
 Source of Truth For: Concise Nixpacks reference for future build and deployment decisions.
-Related Docs: index.md, ../ARCHITECTURE.md, ../RELIABILITY.md
+Related Docs: index.md, ../../ARCHITECTURE.md, ../RELIABILITY.md
 ---
 
 Title: Nixpacks quick reference

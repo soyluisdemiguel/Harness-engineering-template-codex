@@ -1,9 +1,9 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-13
 Source of Truth For: Concise uv reference for future Python workflow decisions.
-Related Docs: index.md, ../ARCHITECTURE.md, ../DESIGN.md
+Related Docs: index.md, ../../ARCHITECTURE.md, ../DESIGN.md
 ---
 
 Title: uv quick reference

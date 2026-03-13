@@ -1,7 +1,7 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-13
 Source of Truth For: Agent navigation and repository operating rules.
 Related Docs: ARCHITECTURE.md, docs/PLANS.md, docs/DESIGN.md, docs/PRODUCT_SENSE.md
 ---
@@ -21,13 +21,16 @@ Related Docs: ARCHITECTURE.md, docs/PLANS.md, docs/DESIGN.md, docs/PRODUCT_SENSE
 ## Commands
 
 - Validate the documentation scaffold: `python3 scripts/validate_docs.py`
+- Scaffold a branch + spec + plan: `python3 scripts/create_workstream.py --help`
+- Close an active plan and update links: `python3 scripts/close_plan.py --help`
 - Until app code exists, there are no build, test, or deploy commands beyond docs validation.
 
 ## Planning Rules
 
 - Create an ExecPlan for multi-hour, risky, or cross-cutting work.
+- Create or switch to a dedicated branch before opening a new implementation plan.
 - Draft active plans in [docs/exec-plans/active/README.md](docs/exec-plans/active/README.md) using the format in [docs/PLANS.md](docs/PLANS.md).
-- Move completed plans into [docs/exec-plans/completed/README.md](docs/exec-plans/completed/README.md) and update linked specs or debt items.
+- Close plans with [scripts/close_plan.py](scripts/close_plan.py) so completed paths, linked specs, and debt references stay in sync.
 
 ## Guardrails
 

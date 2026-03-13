@@ -1,7 +1,7 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-13
 Source of Truth For: When and how to write ExecPlans for water.
 Related Docs: ../AGENTS.md, exec-plans/active/README.md, exec-plans/completed/README.md, exec-plans/tech-debt-tracker.md
 ---
@@ -13,54 +13,50 @@ Use an ExecPlan when work is expected to take more than one focused session, tou
 ## Plan Lifecycle
 
 1. Open or update a product spec or design doc if intent is not stable.
-2. Create an active plan under [exec-plans/active/README.md](exec-plans/active/README.md) using the template below.
-3. Link the plan from the relevant spec, design doc, or debt item.
-4. Keep the plan current while work is in progress.
-5. Move the finished plan into [exec-plans/completed/README.md](exec-plans/completed/README.md) and record follow-up debt in [exec-plans/tech-debt-tracker.md](exec-plans/tech-debt-tracker.md).
+2. Create a dedicated branch before implementation starts. Prefer `codex/<topic>` for agent-created branches.
+3. Scaffold the workstream with `python3 scripts/create_workstream.py ...` or create the spec and plan manually using [exec-plans/template.md](exec-plans/template.md).
+4. Link the plan from the relevant spec, design doc, and index rows so branch ownership stays visible.
+5. Keep the active plan current while work is in progress, including verification steps and closure conditions.
+6. Close the plan with `python3 scripts/close_plan.py ...`, move it into [exec-plans/completed/README.md](exec-plans/completed/README.md), and record follow-up debt in [exec-plans/tech-debt-tracker.md](exec-plans/tech-debt-tracker.md) when needed.
 
 ## Required Sections
 
 - Summary
 - Goal and success criteria
+- Branch and linked docs
 - Out of scope
 - Current state
 - Intended implementation
 - Risks and rollback
 - Verification steps
+- Completion plan
+- Outcome
 - Open questions or locked assumptions
+
+## Required Metadata For Active Plans
+
+- `Status`: one of `Planned`, `In Progress`, or `Blocked`
+- `Created At`: `YYYY-MM-DD HH:MM`
+- `Started At`: `YYYY-MM-DD HH:MM`
+- `Closed At`: `TBD` until the plan is closed
+- `Branch`: the branch that owns the implementation
+- Standard governed-doc metadata from the repository frontmatter contract
+
+## Required Metadata For Completed Plans
+
+- `Status`: one of `Completed`, `Cancelled`, or `Superseded`
+- `Closed At`: `YYYY-MM-DD HH:MM`
+- Keep the original `Created At`, `Started At`, and `Branch` values for traceability
 
 ## Template
 
-```md
----
-Status: Draft
-Owner: Engineering
-Last Reviewed: YYYY-MM-DD
-Source of Truth For: Execution plan for <initiative>.
-Related Docs: <spec>, <design doc>, <debt item>
----
-
-# <Plan Title>
-
-## Summary
-
-## Goal and Success Criteria
-
-## Out of Scope
-
-## Current State
-
-## Intended Implementation
-
-## Risks and Rollback
-
-## Verification Steps
-
-## Open Questions / Locked Assumptions
-```
+Use [exec-plans/template.md](exec-plans/template.md) as the canonical plan template.
 
 ## Plan Hygiene
 
 - Prefer one active plan per meaningful initiative.
+- Include hour and minute precision in filenames: `YYYY-MM-DD-HHMM-short-topic.md`.
+- Keep branch, spec, and plan references aligned in both the document body and frontmatter.
+- Write verification steps before implementation starts and record the final outcome before closing the plan.
 - Keep plans implementation-ready; avoid vague TODO lists.
 - Close the loop by updating linked docs after execution.

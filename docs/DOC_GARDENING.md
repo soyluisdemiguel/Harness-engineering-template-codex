@@ -1,7 +1,7 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-13
 Source of Truth For: Recurring documentation maintenance workflow and automation checks.
 Related Docs: PLANS.md, QUALITY_SCORE.md, design-docs/index.md, product-specs/index.md
 ---
@@ -13,9 +13,11 @@ Run this workflow at least every two weeks and before major releases.
 ## Automated Checks
 
 - Run `python3 scripts/validate_docs.py`
+- Run `python3 scripts/validate_docs.py --strict` before merging documentation workflow changes
 - Flag documents whose `Last Reviewed` date is older than 45 days
 - Flag specs without a linked plan when implementation is in progress
 - Flag active plans without a completion or supersession path
+- Flag specs and design docs whose branch metadata disagrees with their linked plan
 - Flag architecture and design docs whose linked local paths no longer exist
 
 ## Manual Review
