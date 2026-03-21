@@ -1,8 +1,8 @@
 ---
 Status: Draft
 Owner: Engineering
-Last Reviewed: 2026-03-11
-Source of Truth For: Frontend architecture and UI implementation conventions for water.
+Last Reviewed: 2026-03-21
+Source of Truth For: Frontend architecture and UI implementation conventions for this template repository.
 Related Docs: ../ARCHITECTURE.md, DESIGN.md, PRODUCT_SENSE.md, references/design-system-reference-llms.txt
 ---
 

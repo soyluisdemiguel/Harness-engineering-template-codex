@@ -1,0 +1,21 @@
+Reference: https://github.com/karpathy/autoresearch
+
+Key ideas extracted for this template:
+
+1) Optimize a single measurable objective each iteration.
+   - In autoresearch: minimize val_bpb.
+   - In this template: maximize workflow score from scripts/score_workflow_loop.py.
+
+2) Keep edit scope intentionally small.
+   - In autoresearch: one file (train.py) is mutable.
+   - In this template: process/governance files are the mutable scope.
+
+3) Use keep/discard based on measured outcome.
+   - If metric improves and complexity cost is acceptable: keep.
+   - Otherwise: discard and move on.
+
+4) Log each experiment with a short description.
+   - Track commit, score, keep/discard status, and rationale.
+
+5) Prefer continuous small improvements over one large rewrite.
+   - This preserves auditability and accelerates learning loops.

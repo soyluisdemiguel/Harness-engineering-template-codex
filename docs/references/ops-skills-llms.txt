@@ -1,0 +1,32 @@
+Operational skills implemented after the top-4 baseline:
+
+1) Workflow Contract Guard
+- Script: scripts/check_workflow_contract.py
+- Purpose: ensure WORKFLOW.md and AGENTS.md stay aligned with required workflow states and command surface.
+
+2) PR Readiness
+- Script: scripts/check_pr_readiness.py
+- Purpose: one command to validate strict docs, workflow contract, secret hygiene, score gate, and optional tests.
+
+3) Doc Freshness Bot
+- Script: scripts/report_doc_freshness.py
+- Purpose: report stale docs and optionally create/attach issue in GitHub Project (default project number 6).
+
+4) Decision Harvest
+- Script: scripts/harvest_decisions.py
+- Purpose: generate docs/generated/decision-log.md from completed exec plans.
+
+5) Template Bootstrap
+- Script: scripts/bootstrap_template.py
+- Purpose: populate WORKFLOW.md placeholders for a concrete repo/project setup.
+
+6) Quality Trend
+- Script: scripts/track_quality_trend.py
+- Purpose: append quality trend entries from score_workflow_loop output over time.
+
+Token cost tracking:
+- Script: scripts/log_improvement_cost.py
+- Files:
+  - autoresearch/improvement_costs.tsv
+  - autoresearch/token_cost_review.md
+- High-cost entries must include a review reason for follow-up.

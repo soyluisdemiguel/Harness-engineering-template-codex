@@ -1,9 +1,9 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-13
-Source of Truth For: When and how to write ExecPlans for water.
-Related Docs: ../AGENTS.md, exec-plans/active/README.md, exec-plans/completed/README.md, exec-plans/tech-debt-tracker.md
+Last Reviewed: 2026-03-21
+Source of Truth For: When and how to write ExecPlans in this template repository.
+Related Docs: ../AGENTS.md, ../WORKFLOW.md, exec-plans/active/README.md, exec-plans/completed/README.md, exec-plans/tech-debt-tracker.md
 ---
 
 # PLANS
@@ -18,6 +18,13 @@ Use an ExecPlan when work is expected to take more than one focused session, tou
 4. Link the plan from the relevant spec, design doc, and index rows so branch ownership stays visible.
 5. Keep the active plan current while work is in progress, including verification steps and closure conditions.
 6. Close the plan with `python3 scripts/close_plan.py ...`, move it into [exec-plans/completed/README.md](exec-plans/completed/README.md), and record follow-up debt in [exec-plans/tech-debt-tracker.md](exec-plans/tech-debt-tracker.md) when needed.
+
+## Symphony-Managed Work
+
+- For issue-orchestrated work, align one issue, one active plan, and one owning branch.
+- Reflect tracker lifecycle in the plan narrative (`Todo` -> `In Progress` -> `Human Review` -> `Done`).
+- Do not mark a plan completed before merge or explicit cancellation/supersession is recorded.
+- Run `python3 scripts/check_plan_branch_consistency.py` when updating active plans or branch metadata.
 
 ## Required Sections
 
@@ -60,3 +67,4 @@ Use [exec-plans/template.md](exec-plans/template.md) as the canonical plan templ
 - Write verification steps before implementation starts and record the final outcome before closing the plan.
 - Keep plans implementation-ready; avoid vague TODO lists.
 - Close the loop by updating linked docs after execution.
+- For template-versioning work, include `TEMPLATE_VERSION` and `TEMPLATE_CHANGELOG.md` checks in verification steps.

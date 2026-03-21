@@ -1,9 +1,9 @@
 ---
 Status: Draft
 Owner: Engineering
-Last Reviewed: 2026-03-11
-Source of Truth For: Reliability expectations, readiness checks, and incident-response baseline for water.
-Related Docs: QUALITY_SCORE.md, SECURITY.md, ../ARCHITECTURE.md, DOC_GARDENING.md
+Last Reviewed: 2026-03-21
+Source of Truth For: Reliability expectations, readiness checks, and incident-response baseline for this template repository.
+Related Docs: QUALITY_SCORE.md, SECURITY.md, ../WORKFLOW.md, ../ARCHITECTURE.md, DOC_GARDENING.md
 ---
 
 # Reliability
