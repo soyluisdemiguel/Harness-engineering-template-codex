@@ -1,9 +1,9 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-11
+Last Reviewed: 2026-03-21
 Source of Truth For: Quality scorecard dimensions, scoring rubric, and evidence expectations.
-Related Docs: RELIABILITY.md, SECURITY.md, ../ARCHITECTURE.md, exec-plans/tech-debt-tracker.md
+Related Docs: RELIABILITY.md, SECURITY.md, ../WORKFLOW.md, ../ARCHITECTURE.md, exec-plans/tech-debt-tracker.md
 ---
 
 # Quality Score
@@ -25,6 +25,7 @@ Related Docs: RELIABILITY.md, SECURITY.md, ../ARCHITECTURE.md, exec-plans/tech-d
 | Product | Specs and scope discipline | 2 | Product and planning docs exist | Product domain is still TBD | Product + Engineering | 2026-04-11 |
 | Architecture | Boundaries and layering | 2 | [ARCHITECTURE.md](../ARCHITECTURE.md) and [DESIGN.md](DESIGN.md) define rules | Runtime shape not yet chosen | Engineering | 2026-04-11 |
 | Delivery | Execution planning | 3 | [PLANS.md](PLANS.md) and plan folders are in place | No completed plans yet | Engineering | 2026-04-11 |
+| Agent Workflow | Symphony and repository docs alignment | 3 | [../WORKFLOW.md](../WORKFLOW.md), [../AGENTS.md](../AGENTS.md), [PLANS.md](PLANS.md), `scripts/score_workflow_loop.py`, `scripts/run_autoresearch_iteration.py`, and [../autoresearch/program.md](../autoresearch/program.md) define a measurable loop | No dedicated tracker-adapter helper script is shipped in this template yet | Engineering | 2026-04-21 |
 | Security | Policy and review triggers | 2 | [SECURITY.md](SECURITY.md) exists | Contacts and implementation controls are incomplete | Engineering | 2026-04-11 |
 | Reliability | Operational readiness | 1 | [RELIABILITY.md](RELIABILITY.md) defines the rubric | No running service or SLOs yet | Engineering | 2026-04-11 |
 

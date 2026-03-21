@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -56,6 +57,7 @@ STATIC_REQUIRED_FILES = [
     "docs/references/uv-llms.txt",
     "scripts/create_workstream.py",
     "scripts/close_plan.py",
+    "scripts/check_plan_branch_consistency.py",
     "scripts/doc_tooling.py",
     "scripts/validate_docs.py",
     ".github/workflows/docs-validation.yml",
@@ -133,7 +135,7 @@ DESIGN_DOC_REQUIRED_HEADINGS = [
 ]
 ACTIVE_PLAN_STATUSES = {"Planned", "In Progress", "Blocked"}
 COMPLETED_PLAN_STATUSES = {"Completed", "Cancelled", "Superseded"}
-SPECIAL_DESIGN_DOCS = {"core-beliefs.md", "template.md", "index.md"}
+SPECIAL_DESIGN_DOCS = {"core-beliefs.md", "template.md", "index.md", "plan-branch-consistency.md"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -443,6 +445,31 @@ def check_workflow_configuration(errors: list[str]) -> None:
         fail(".github/workflows/docs-validation.yml: must run scripts/validate_docs.py", errors)
 
 
+def check_plan_branch_consistency(errors: list[str]) -> None:
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/check_plan_branch_consistency.py"),
+            "--allow-multiple",
+            "--skip-current-branch-check",
+        ],
+        cwd=REPO_ROOT,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if completed.returncode == 0:
+        return
+    output = "\n".join(
+        line for line in [completed.stdout.strip(), completed.stderr.strip()] if line
+    )
+    if not output:
+        fail("Plan-branch consistency check failed without output.", errors)
+        return
+    for line in output.splitlines():
+        fail(line.replace("ERROR: ", "", 1), errors)
+
+
 def main() -> int:
     args = parse_args()
     errors: list[str] = []
@@ -472,6 +499,7 @@ def main() -> int:
     validate_generated_doc(errors)
     check_agents_size(errors)
     check_workflow_configuration(errors)
+    check_plan_branch_consistency(errors)
 
     actual_specs = discover_actual_specs()
     for path in actual_specs:
