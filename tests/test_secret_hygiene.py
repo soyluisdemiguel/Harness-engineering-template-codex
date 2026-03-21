@@ -49,9 +49,21 @@ class SecretHygieneTest(unittest.TestCase):
         findings = scan_repository(repo)
         self.assertTrue(any(f.path == "secrets.pem" and f.kind == "sensitive_path" for f in findings))
 
-    def test_staged_secret_value_is_reported(self) -> None:
+    def test_staged_secret_value_is_ignored_with_allow_marker(self) -> None:
         repo = init_repo()
-        (repo / "notes.txt").write_text("token=ghp_abcdefghijklmnopqrstuvwxyz12345\n", encoding="utf-8")
+        (repo / "notes.txt").write_text(
+            "token=ghp_abcdefghijklmnopqrstuvwxyz12345 # secret-hygiene: allow-test-fixture\n",
+            encoding="utf-8",
+        )
+        run_git(repo, "add", "notes.txt")
+
+        findings = scan_repository(repo)
+        self.assertFalse(any(f.path == "notes.txt" and f.kind == "ghp" for f in findings))
+
+    def test_staged_secret_value_is_reported_without_allow_marker(self) -> None:
+        repo = init_repo()
+        token = "ghp_" + ("a" * 29)
+        (repo / "notes.txt").write_text(f"token={token}\n", encoding="utf-8")
         run_git(repo, "add", "notes.txt")
 
         findings = scan_repository(repo)

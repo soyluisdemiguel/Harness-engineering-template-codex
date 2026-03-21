@@ -28,5 +28,13 @@ Read [program.md](program.md) for an agent-ready runbook.
 - Baseline: `python3 scripts/run_autoresearch_iteration.py --baseline`
 - Record an iteration: `python3 scripts/run_autoresearch_iteration.py --record --description "baseline"`
 - Compare with last record: `python3 scripts/run_autoresearch_iteration.py --compare`
+- Track quality trend over time: `python3 scripts/track_quality_trend.py`
+- Record per-improvement token cost:
+  `python3 scripts/log_improvement_cost.py --improvement-id <id> --branch <branch> --prompt-tokens <n> --completion-tokens <n>`
 
 Results are stored locally in `autoresearch/results.tsv` and should stay untracked.
+
+Token-cost records are stored in:
+
+- `autoresearch/improvement_costs.tsv`
+- `autoresearch/token_cost_review.md` (high-cost entries with review reasons)

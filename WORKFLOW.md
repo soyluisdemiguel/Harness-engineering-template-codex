@@ -55,6 +55,8 @@ Run before review handoff:
 - `python3 scripts/validate_docs.py`
 - `python3 scripts/validate_docs.py --strict` for workflow and governance edits
 - `python3 scripts/score_workflow_loop.py` for objective workflow-quality tracking
+- `python3 scripts/check_workflow_contract.py` to prevent contract drift
+- `python3 scripts/check_pr_readiness.py --run-tests` before merge handoff
 
 ## Credentials
 

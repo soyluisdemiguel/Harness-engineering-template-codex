@@ -19,6 +19,7 @@ PLACEHOLDER_MARKERS = {
     "placeholder",
     "dummy",
     "<redacted>",
+    "secret-hygiene: allow",
 }
 
 SENSITIVE_PATH_PATTERNS = [

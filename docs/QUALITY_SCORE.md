@@ -24,9 +24,9 @@ Related Docs: RELIABILITY.md, SECURITY.md, ../WORKFLOW.md, ../ARCHITECTURE.md, e
 | --- | --- | --- | --- | --- | --- | --- |
 | Product | Specs and scope discipline | 2 | Product and planning docs exist | Product domain is still TBD | Product + Engineering | 2026-04-11 |
 | Architecture | Boundaries and layering | 2 | [ARCHITECTURE.md](../ARCHITECTURE.md) and [DESIGN.md](DESIGN.md) define rules | Runtime shape not yet chosen | Engineering | 2026-04-11 |
-| Delivery | Execution planning | 3 | [PLANS.md](PLANS.md) and plan folders are in place | No completed plans yet | Engineering | 2026-04-11 |
-| Agent Workflow | Symphony and repository docs alignment | 3 | [../WORKFLOW.md](../WORKFLOW.md), [../AGENTS.md](../AGENTS.md), [PLANS.md](PLANS.md), `scripts/score_workflow_loop.py`, `scripts/run_autoresearch_iteration.py`, and [../autoresearch/program.md](../autoresearch/program.md) define a measurable loop | No dedicated tracker-adapter helper script is shipped in this template yet | Engineering | 2026-04-21 |
-| Security | Policy and review triggers | 2 | [SECURITY.md](SECURITY.md) exists | Contacts and implementation controls are incomplete | Engineering | 2026-04-11 |
+| Delivery | Execution planning | 4 | [PLANS.md](PLANS.md), completed plan records, and `scripts/check_plan_branch_consistency.py` enforce plan/branch coherence | Still depends on disciplined closure of long-lived workstreams | Engineering | 2026-04-11 |
+| Agent Workflow | Symphony and repository docs alignment | 4 | [../WORKFLOW.md](../WORKFLOW.md), [../AGENTS.md](../AGENTS.md), `scripts/github_project_sync.py`, `scripts/check_workflow_contract.py`, `scripts/check_pr_readiness.py`, `scripts/score_workflow_loop.py`, and autoresearch loop scripts provide measurable controls | Live project usage still depends on correct token scopes and project field hygiene | Engineering | 2026-04-21 |
+| Security | Policy and review triggers | 3 | [SECURITY.md](SECURITY.md), `scripts/check_secret_hygiene.py`, and CI scoring guardrails reduce accidental secret exposure | Pattern-based secret checks are not exhaustive and need periodic tuning | Engineering | 2026-04-11 |
 | Reliability | Operational readiness | 1 | [RELIABILITY.md](RELIABILITY.md) defines the rubric | No running service or SLOs yet | Engineering | 2026-04-11 |
 
 ## Usage

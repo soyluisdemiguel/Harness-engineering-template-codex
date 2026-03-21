@@ -26,6 +26,7 @@ Until a dedicated security contact exists, do not disclose vulnerabilities publi
 - Prefer deploy keys scoped per repository when automation needs Git write access.
 - Rotate automation credentials on ownership changes, suspected leakage, or access scope drift.
 - Keep private key material outside the repository and verify ignore rules before first commit.
+- Run `python3 scripts/check_secret_hygiene.py` before PR handoff.
 
 ## Security Review Triggers
 

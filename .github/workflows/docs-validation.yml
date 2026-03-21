@@ -19,5 +19,11 @@ jobs:
       - name: Validate documentation workflow
         run: python3 scripts/validate_docs.py --strict
 
+      - name: Check workflow contract
+        run: python3 scripts/check_workflow_contract.py
+
+      - name: Check secret hygiene
+        run: python3 scripts/check_secret_hygiene.py
+
       - name: Score workflow loop quality
         run: python3 scripts/score_workflow_loop.py --min-score 70

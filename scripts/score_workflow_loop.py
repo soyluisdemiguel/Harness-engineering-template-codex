@@ -51,6 +51,16 @@ REQUIRED_AGENTS_SNIPPETS = [
     "python3 scripts/score_workflow_loop.py",
 ]
 
+REQUIRED_OPERATION_SCRIPTS = [
+    "scripts/check_workflow_contract.py",
+    "scripts/check_pr_readiness.py",
+    "scripts/report_doc_freshness.py",
+    "scripts/harvest_decisions.py",
+    "scripts/bootstrap_template.py",
+    "scripts/track_quality_trend.py",
+    "scripts/log_improvement_cost.py",
+]
+
 SENSITIVE_PATH_PATTERNS = [
     re.compile(r"(^|/)\.env($|\.)", re.IGNORECASE),
     re.compile(r"\.pem$", re.IGNORECASE),
@@ -67,6 +77,7 @@ class ScoreBreakdown:
     workflow_contract: int
     agents_contract: int
     secret_hygiene: int
+    operations_tooling: int
 
     @property
     def total(self) -> int:
@@ -76,6 +87,7 @@ class ScoreBreakdown:
             + self.workflow_contract
             + self.agents_contract
             + self.secret_hygiene
+            + self.operations_tooling
         )
 
 
@@ -134,8 +146,8 @@ def score_workflow_contract() -> tuple[int, dict[str, list[str]]]:
     missing_states = [state for state in REQUIRED_WORKFLOW_STATES if state not in workflow_text]
     missing_snippets = [snippet for snippet in REQUIRED_WORKFLOW_SNIPPETS if snippet not in workflow_text]
 
-    state_points = max(0, 16 - 2 * len(missing_states))
-    snippet_points = max(0, 14 - 3 * len(missing_snippets))
+    state_points = max(0, 10 - 2 * len(missing_states))
+    snippet_points = max(0, 10 - 3 * len(missing_snippets))
     score = state_points + snippet_points
     return score, {
         "missing_states": missing_states,
@@ -146,7 +158,7 @@ def score_workflow_contract() -> tuple[int, dict[str, list[str]]]:
 def score_agents_contract() -> tuple[int, list[str]]:
     agents_text = read_text("AGENTS.md")
     missing = [snippet for snippet in REQUIRED_AGENTS_SNIPPETS if snippet not in agents_text]
-    score = max(0, 20 - 5 * len(missing))
+    score = max(0, 15 - 4 * len(missing))
     return score, missing
 
 
@@ -165,6 +177,28 @@ def tracked_sensitive_paths() -> list[str]:
         if any(pattern.search(normalized) for pattern in SENSITIVE_PATH_PATTERNS):
             flagged.append(path)
     return sorted(set(flagged))
+
+
+def score_operations_tooling() -> tuple[int, dict[str, object]]:
+    missing_scripts = [path for path in REQUIRED_OPERATION_SCRIPTS if not (REPO_ROOT / path).is_file()]
+    script_points = max(0, 14 - 2 * len(missing_scripts))
+
+    workflow_contract_ok = False
+    if (REPO_ROOT / "scripts/check_workflow_contract.py").is_file():
+        completed = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts/check_workflow_contract.py")],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        workflow_contract_ok = completed.returncode == 0
+    bonus_points = 6 if workflow_contract_ok else 0
+
+    return script_points + bonus_points, {
+        "missing_operation_scripts": missing_scripts,
+        "workflow_contract_check_passed": workflow_contract_ok,
+    }
 
 
 def parse_args() -> argparse.Namespace:
@@ -193,13 +227,14 @@ def main() -> int:
     args = parse_args()
 
     docs_ok, docs_output = run_validate_docs()
-    docs_score = 30 if docs_ok else 0
+    docs_score = 25 if docs_ok else 0
 
     freshness_score, stale_docs = compute_freshness()
     workflow_score, workflow_missing = score_workflow_contract()
     agents_score, missing_agents = score_agents_contract()
     sensitive_paths = tracked_sensitive_paths()
     secret_score = 10 if not sensitive_paths else 0
+    operations_score, operations_details = score_operations_tooling()
 
     breakdown = ScoreBreakdown(
         docs_validation=docs_score,
@@ -207,6 +242,7 @@ def main() -> int:
         workflow_contract=workflow_score,
         agents_contract=agents_score,
         secret_hygiene=secret_score,
+        operations_tooling=operations_score,
     )
 
     payload = {
@@ -218,6 +254,7 @@ def main() -> int:
             "workflow_contract": breakdown.workflow_contract,
             "agents_contract": breakdown.agents_contract,
             "secret_hygiene": breakdown.secret_hygiene,
+            "operations_tooling": breakdown.operations_tooling,
         },
         "details": {
             "validate_docs_passed": docs_ok,
@@ -226,6 +263,8 @@ def main() -> int:
             "missing_workflow_snippets": workflow_missing["missing_snippets"],
             "missing_agents_snippets": missing_agents,
             "tracked_sensitive_paths": sensitive_paths,
+            "missing_operation_scripts": operations_details["missing_operation_scripts"],
+            "workflow_contract_check_passed": operations_details["workflow_contract_check_passed"],
             "validate_docs_output": docs_output,
         },
     }
@@ -236,11 +275,12 @@ def main() -> int:
         print(json.dumps(payload, indent=2, sort_keys=True))
     else:
         print(f"Workflow Loop Score: {payload['score']}/100")
-        print(f"- docs_validation: {breakdown.docs_validation}/30")
+        print(f"- docs_validation: {breakdown.docs_validation}/25")
         print(f"- freshness: {breakdown.freshness}/10")
-        print(f"- workflow_contract: {breakdown.workflow_contract}/30")
-        print(f"- agents_contract: {breakdown.agents_contract}/20")
+        print(f"- workflow_contract: {breakdown.workflow_contract}/20")
+        print(f"- agents_contract: {breakdown.agents_contract}/15")
         print(f"- secret_hygiene: {breakdown.secret_hygiene}/10")
+        print(f"- operations_tooling: {breakdown.operations_tooling}/20")
         if stale_docs:
             print("Stale docs:")
             for item in stale_docs:
@@ -258,6 +298,10 @@ def main() -> int:
         if sensitive_paths:
             print("Tracked sensitive-looking paths:")
             for path in sensitive_paths:
+                print(f"  - {path}")
+        if operations_details["missing_operation_scripts"]:
+            print("Missing operation scripts:")
+            for path in operations_details["missing_operation_scripts"]:
                 print(f"  - {path}")
 
     if args.min_score is not None and payload["score"] < args.min_score:

@@ -25,6 +25,10 @@ Related Docs: ARCHITECTURE.md, WORKFLOW.md, docs/PLANS.md, docs/DESIGN.md, docs/
 - Validate the documentation scaffold: `python3 scripts/validate_docs.py`
 - Score workflow quality for autoresearch loops: `python3 scripts/score_workflow_loop.py`
 - Inspect GitHub Project contract and status: `python3 scripts/github_project_sync.py show-project`
+- Check workflow contract consistency: `python3 scripts/check_workflow_contract.py`
+- Run PR readiness gate: `python3 scripts/check_pr_readiness.py --run-tests`
+- Generate freshness report: `python3 scripts/report_doc_freshness.py --write-report`
+- Harvest completed-plan decisions: `python3 scripts/harvest_decisions.py --write`
 - Scaffold a branch + spec + plan: `python3 scripts/create_workstream.py --help`
 - Close an active plan and update links: `python3 scripts/close_plan.py --help`
 - Until app code exists, there are no build, test, or deploy commands beyond docs validation.

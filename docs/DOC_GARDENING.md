@@ -16,6 +16,8 @@ Run this workflow at least every two weeks and before major releases.
 - Run `python3 scripts/validate_docs.py --strict` before merging documentation workflow changes
 - Run `python3 scripts/score_workflow_loop.py` to capture objective workflow trend over time
 - Run `python3 scripts/check_plan_branch_consistency.py` when active plans or branch mappings change
+- Run `python3 scripts/report_doc_freshness.py --write-report` to generate stale-doc report
+- Run `python3 scripts/harvest_decisions.py --write` to refresh decision log from completed plans
 - Validate `WORKFLOW.md` placeholders before enabling Symphony automation for a repository clone
 - Flag documents whose `Last Reviewed` date is older than 45 days
 - Flag specs without a linked plan when implementation is in progress

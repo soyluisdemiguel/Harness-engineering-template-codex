@@ -41,6 +41,18 @@ def parse_args() -> argparse.Namespace:
         help="Status label for --record entries.",
     )
     parser.add_argument(
+        "--improvement-id",
+        default="",
+        help="Optional improvement id for token-cost tracking.",
+    )
+    parser.add_argument("--prompt-tokens", type=int, default=0)
+    parser.add_argument("--completion-tokens", type=int, default=0)
+    parser.add_argument(
+        "--review-reason",
+        default="",
+        help="Optional reason when a high-token improvement should be reviewed.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emit JSON payload for machine parsing.",
@@ -68,6 +80,19 @@ def run_score() -> dict:
 def current_commit_short() -> str:
     completed = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        return "unknown"
+    return completed.stdout.strip() or "unknown"
+
+
+def current_branch() -> str:
+    completed = subprocess.run(
+        ["git", "branch", "--show-current"],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -152,6 +177,36 @@ def main() -> int:
             status=args.status,
             description=args.description,
         )
+        token_cost_logged = False
+        token_cost_result = ""
+        if args.improvement_id:
+            cost_cmd = [
+                sys.executable,
+                str(REPO_ROOT / "scripts" / "log_improvement_cost.py"),
+                "--improvement-id",
+                args.improvement_id,
+                "--branch",
+                current_branch(),
+                "--prompt-tokens",
+                str(args.prompt_tokens),
+                "--completion-tokens",
+                str(args.completion_tokens),
+                "--notes",
+                args.description,
+            ]
+            if args.review_reason:
+                cost_cmd.extend(["--review-reason", args.review_reason])
+            completed = subprocess.run(
+                cost_cmd,
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            token_cost_logged = completed.returncode == 0
+            token_cost_result = (
+                completed.stdout.strip() or completed.stderr.strip() or "log_improvement_cost.py failed"
+            )
         emit(
             {
                 "message": "Iteration recorded.",
@@ -162,6 +217,8 @@ def main() -> int:
                     "description": args.description,
                     "commit": commit,
                     "timestamp": now_iso,
+                    "token_cost_logged": token_cost_logged,
+                    "token_cost_result": token_cost_result,
                 },
             },
             args.json,
