@@ -45,6 +45,13 @@ The repository evolves quickly, but there is no canonical way for derived projec
 - Prototype a read-only upgrade assistant.
 - Document rollout strategy for downstream projects.
 
+## Progress Updates
+
+- 2026-03-21 16:25: Added `TEMPLATE_VERSION` and `TEMPLATE_CHANGELOG.md` with semver + compatibility labels.
+- 2026-03-21 16:30: Implemented read-only validators/advisor scripts for version consistency and upgrade recommendations.
+- 2026-03-21 16:35: Added tests for version contract and upgrade advisor logic.
+- 2026-03-21 16:40: Updated product spec with autoresearch adoption/compatibility measurement hooks.
+
 ## Risks and Rollback
 
 The main risk is inventing a release process that feels too heavy for early-stage teams. If adoption friction is high, reduce the first phase to version metadata and release notes only.

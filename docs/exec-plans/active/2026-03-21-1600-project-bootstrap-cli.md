@@ -1,5 +1,5 @@
 ---
-Status: Planned
+Status: In Progress
 Owner: Engineering
 Last Reviewed: 2026-03-21
 Created At: 2026-03-21 16:00
@@ -63,10 +63,11 @@ The biggest risk is over-scaffolding and locking projects into defaults that are
 
 ## Outcome
 
-- Final status: `TBD`
-- Validation evidence: `TBD`
+- Final status: `In Progress`
+- Validation evidence: `CLI MVP implemented with mode parsing, dry-run support, output-dir support, and unit tests pending final repo-wide validation`
 - Follow-up debt: `None`
 
 ## Open Questions / Locked Assumptions
 
 - Locked assumption: the first release should optimize for one strong golden path rather than broad framework coverage.
+- Locked assumption: `time-to-first-green` will use the first successful `python -m unittest discover -s tests -v` run in generated output as the MVP proxy metric.

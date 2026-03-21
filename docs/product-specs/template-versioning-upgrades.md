@@ -52,6 +52,8 @@ The upgrade story should feel predictable and low-drama. Maintainers should see 
 - Template releases always publish upgrade notes with compatibility classification.
 - A maintainer can assess upgrade impact for a child project in under 15 minutes.
 - Adoption rate of template updates increases while upgrade regressions stay low.
+- Autoresearch adoption metric is trackable: `repos_upgraded / repos_total` per template release.
+- Autoresearch compatibility metric is trackable: `post-upgrade check pass rate` for upgraded repos.
 
 ## Delivery Plan
 
@@ -69,6 +71,11 @@ The upgrade story should feel predictable and low-drama. Maintainers should see 
 ## Rollout Notes
 
 Start with read-only upgrade reporting before enabling automated patch generation. The first release should optimize for trust and clarity, not maximum automation.
+
+Track rollout quality in autoresearch loops by logging:
+
+- number of repos upgraded for each release window;
+- check pass/fail outcome after recommended actions are applied.
 
 ## Linked Design Docs / Plans
 

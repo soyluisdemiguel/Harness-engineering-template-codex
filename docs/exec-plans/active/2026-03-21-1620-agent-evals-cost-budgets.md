@@ -45,6 +45,14 @@ The template already tracks some workflow quality and improvement cost, but it d
 - Add example reports and review gates for regressions.
 - Connect budget and quality signals to existing workflow checks where appropriate.
 
+## Progress Updates
+
+- 2026-03-21 16:45: Added eval contract assets under `autoresearch/evals/` (`README`, example dataset, rubric).
+- 2026-03-21 16:45: Implemented `scripts/run_agent_eval.py` for deterministic aggregate scoring and JSON/TSV output.
+- 2026-03-21 16:45: Implemented `scripts/enforce_agent_budget.py` to enforce configurable token/cost thresholds.
+- 2026-03-21 16:45: Added unit tests for eval runner and budget enforcer.
+- 2026-03-21 16:45: Updated autoresearch program instructions to include eval + budget checks in the iteration loop.
+
 ## Risks and Rollback
 
 The risk is adding process weight before teams have a concrete agent workflow to evaluate. If the contract feels heavy, scope the first release to one example workflow and one simple budget threshold.

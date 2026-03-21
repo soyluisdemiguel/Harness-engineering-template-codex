@@ -35,12 +35,15 @@ timestamp	commit	score	status	description
 3. Re-run and compare:
    - `python3 scripts/run_autoresearch_iteration.py --record --description "<change-summary>"`
    - `python3 scripts/run_autoresearch_iteration.py --compare`
-4. Log token cost for each improvement:
+4. Run eval contract and enforce budget guardrail:
+   - `python3 scripts/run_agent_eval.py --dataset autoresearch/evals/example_dataset.jsonl --rubric autoresearch/evals/example_rubric.md`
+   - `python3 scripts/enforce_agent_budget.py --eval-json autoresearch/evals/last_eval.json --max-tokens 1000 --max-cost-usd 0.05`
+5. Log token cost for each improvement:
    - `python3 scripts/log_improvement_cost.py --improvement-id "<id>" --branch "<branch>" --prompt-tokens <n> --completion-tokens <n> --notes "<summary>"`
    - if total tokens are high, include `--review-reason "<why expensive>"`
-5. Keep change if score improves and quality remains coherent.
-6. Discard change if score does not improve or readability regresses.
-7. Log result in `autoresearch/results.tsv`.
+6. Keep change if score improves and quality remains coherent.
+7. Discard change if score does not improve or readability regresses.
+8. Log result in `autoresearch/results.tsv`.
 
 ## Keep/Discard Rule
 
@@ -53,3 +56,4 @@ timestamp	commit	score	status	description
 - Preserve frontmatter integrity in governed docs.
 - Keep `WORKFLOW.md` and `AGENTS.md` aligned.
 - Prefer small diffs that can be reviewed quickly.
+- If eval quality or budget checks fail, do not advance the loop until corrected.

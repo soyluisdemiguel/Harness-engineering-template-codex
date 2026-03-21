@@ -27,3 +27,6 @@ jobs:
 
       - name: Score workflow loop quality
         run: python3 scripts/score_workflow_loop.py --min-score 70
+
+      - name: Run unit test suite
+        run: python3 -m unittest discover -s tests -v

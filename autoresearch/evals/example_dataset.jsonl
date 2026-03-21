@@ -1,0 +1,3 @@
+{"id":"case-001","prompt":"Summarize reliability risks for a release plan.","score":0.92,"tokens":180,"cost_usd":0.0072,"notes":"Clear risk prioritization and rollback path."}
+{"id":"case-002","prompt":"Draft a concise security guardrail checklist.","score":0.87,"tokens":150,"cost_usd":0.0060,"notes":"Checklist is actionable but misses one least-privilege reminder."}
+{"id":"case-003","prompt":"Propose one measurable autoresearch improvement loop.","score":0.95,"tokens":210,"cost_usd":0.0084,"notes":"Objective, threshold, and keep/discard logic are explicit."}

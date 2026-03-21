@@ -67,3 +67,4 @@ Use [exec-plans/template.md](exec-plans/template.md) as the canonical plan templ
 - Write verification steps before implementation starts and record the final outcome before closing the plan.
 - Keep plans implementation-ready; avoid vague TODO lists.
 - Close the loop by updating linked docs after execution.
+- For template-versioning work, include `TEMPLATE_VERSION` and `TEMPLATE_CHANGELOG.md` checks in verification steps.

@@ -99,6 +99,36 @@ def main() -> int:
                 [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_plan_branch_consistency.py", "-v"],
             )
         )
+        checks.append(
+            run_command(
+                "test_new_project",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_new_project.py", "-v"],
+            )
+        )
+        checks.append(
+            run_command(
+                "test_run_agent_eval",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_run_agent_eval.py", "-v"],
+            )
+        )
+        checks.append(
+            run_command(
+                "test_enforce_agent_budget",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_enforce_agent_budget.py", "-v"],
+            )
+        )
+        checks.append(
+            run_command(
+                "test_check_template_version",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_check_template_version.py", "-v"],
+            )
+        )
+        checks.append(
+            run_command(
+                "test_template_upgrade_advisor",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_template_upgrade_advisor.py", "-v"],
+            )
+        )
 
     ok = all(bool(check["ok"]) for check in checks)
     payload = {"ok": ok, "checks": checks}

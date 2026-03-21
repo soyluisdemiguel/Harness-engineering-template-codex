@@ -49,6 +49,8 @@ The bootstrap should be fast, deterministic, and safe to re-run in preview mode.
 ## Success Metrics
 
 - A new project can be scaffolded and pass baseline checks in under 10 minutes.
+- `Time-to-first-green` proxy is measured from bootstrap command start until `python -m unittest discover -s tests -v` first passes in the generated output.
+- Scaffolding success means the command exits `0`, creates the expected starter files, and needs no manual file repair before the first green test run.
 - At least 90% of new repositories created from the template use the bootstrap instead of manual setup.
 - New repositories created with the bootstrap pass `python3 scripts/check_pr_readiness.py` after minimal project-specific edits.
 - The number of bootstrap-related setup questions in the first week of a project decreases materially versus manual setup.

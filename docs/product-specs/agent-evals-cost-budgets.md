@@ -24,7 +24,7 @@ Teams building agent workflows, internal copilots, or automated engineering syst
 
 ## Jobs To Be Done / Use Cases
 
-- As a builder, I want every core agent workflow to define what “good” looks like and how it is measured.
+- As a builder, I want every core agent workflow to define what "good" looks like and how it is measured.
 - As an operator, I want budget limits and cost review triggers before agent usage scales.
 - As a maintainer, I want to compare iterations over time and reject changes that worsen quality or cost.
 
@@ -61,7 +61,7 @@ The framework should feel lightweight enough for early-stage projects but struct
 
 ## Validation Requirements
 
-- Automated checks: schema tests for eval files, budget threshold tests, `python3 scripts/score_workflow_loop.py --json`
+- Automated checks: `python3 scripts/run_agent_eval.py`, `python3 scripts/enforce_agent_budget.py`, schema tests for eval files, budget threshold tests, `python3 scripts/score_workflow_loop.py --json`
 - Manual validation: run one example agent workflow through the full eval and budget loop
 - Rollout or migration checks: ensure non-agent projects can leave eval directories unused without failing unrelated checks
 - Observability or support checks: produce a human-readable report for failed evals and high-cost events
@@ -73,3 +73,4 @@ Launch with one reference workflow and one simple rubric. Expand coverage only a
 ## Linked Design Docs / Plans
 
 - Plan: [2026-03-21-1620-agent-evals-cost-budgets.md](../exec-plans/active/2026-03-21-1620-agent-evals-cost-budgets.md)
+

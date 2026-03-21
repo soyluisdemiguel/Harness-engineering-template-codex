@@ -68,6 +68,7 @@ Run before review handoff:
 
 - This template documents the contract but does not require a specific GitHub tracker adapter script.
 - If your project adds a sync helper (for example GraphQL-based status updates), document the command set in `AGENTS.md` and add tests before relying on it.
+- For greenfield repos, prefer `python3 scripts/new_project.py <mode> --output-dir <path>` to establish the first runnable layout before deeper architecture work starts.
 
 ## Project Sync Commands
 
