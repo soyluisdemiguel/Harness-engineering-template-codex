@@ -3,9 +3,9 @@ Status: Active
 Owner: Product + Engineering
 Last Reviewed: 2026-03-21
 Primary Branch: codex/project-bootstrap-cli
-Primary Plan: ../exec-plans/active/2026-03-21-1600-project-bootstrap-cli.md
+Primary Plan: ../exec-plans/completed/2026-03-21-1600-project-bootstrap-cli.md
 Source of Truth For: The default project bootstrap experience for new repositories created from this template.
-Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../exec-plans/active/2026-03-21-1600-project-bootstrap-cli.md
+Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../exec-plans/completed/2026-03-21-1600-project-bootstrap-cli.md
 ---
 
 # Project Bootstrap CLI
@@ -58,7 +58,7 @@ The bootstrap should be fast, deterministic, and safe to re-run in preview mode.
 ## Delivery Plan
 
 - Primary branch: `codex/project-bootstrap-cli`
-- Active plan: `../exec-plans/active/2026-03-21-1600-project-bootstrap-cli.md`
+- Active plan: `../exec-plans/completed/2026-03-21-1600-project-bootstrap-cli.md`
 - Expected PR or handoff: Bootstrap CLI merged with one golden-path example and docs updates
 
 ## Validation Requirements
@@ -74,4 +74,4 @@ Start with one default runtime stack and keep other stacks behind explicit flags
 
 ## Linked Design Docs / Plans
 
-- Plan: [2026-03-21-1600-project-bootstrap-cli.md](../exec-plans/active/2026-03-21-1600-project-bootstrap-cli.md)
+- Plan: [2026-03-21-1600-project-bootstrap-cli.md](../exec-plans/completed/2026-03-21-1600-project-bootstrap-cli.md)

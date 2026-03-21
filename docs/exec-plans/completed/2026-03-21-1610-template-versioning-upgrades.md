@@ -1,10 +1,10 @@
 ---
-Status: Planned
+Status: Completed
 Owner: Engineering
 Last Reviewed: 2026-03-21
 Created At: 2026-03-21 16:10
 Started At: 2026-03-21 16:10
-Closed At: TBD
+Closed At: 2026-03-21 16:38
 Branch: codex/template-versioning-upgrades
 Source of Truth For: Execution plan for template versioning and upgrade support.
 Related Docs: ../../product-specs/template-versioning-upgrades.md, ../../PLANS.md
@@ -70,8 +70,8 @@ The main risk is inventing a release process that feels too heavy for early-stag
 
 ## Outcome
 
-- Final status: `TBD`
-- Validation evidence: `TBD`
+- Final status: `Completed`
+- Validation evidence: `Merged in main at 507b5d0; template version checks and full readiness passed.`
 - Follow-up debt: `None`
 
 ## Open Questions / Locked Assumptions

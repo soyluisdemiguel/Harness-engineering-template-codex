@@ -1,10 +1,10 @@
 ---
-Status: Planned
+Status: Completed
 Owner: Engineering
 Last Reviewed: 2026-03-21
 Created At: 2026-03-21 16:20
 Started At: 2026-03-21 16:20
-Closed At: TBD
+Closed At: 2026-03-21 16:38
 Branch: codex/agent-evals-cost-budgets
 Source of Truth For: Execution plan for agent eval and token budget standardization.
 Related Docs: ../../product-specs/agent-evals-cost-budgets.md, ../../PLANS.md
@@ -71,8 +71,8 @@ The risk is adding process weight before teams have a concrete agent workflow to
 
 ## Outcome
 
-- Final status: `TBD`
-- Validation evidence: `TBD`
+- Final status: `Completed`
+- Validation evidence: `Merged in main at 507b5d0; eval and budget scripts covered by tests and readiness checks.`
 - Follow-up debt: `None`
 
 ## Open Questions / Locked Assumptions

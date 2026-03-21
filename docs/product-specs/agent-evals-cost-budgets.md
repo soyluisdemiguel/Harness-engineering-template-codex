@@ -3,9 +3,9 @@ Status: Active
 Owner: Product + Engineering
 Last Reviewed: 2026-03-21
 Primary Branch: codex/agent-evals-cost-budgets
-Primary Plan: ../exec-plans/active/2026-03-21-1620-agent-evals-cost-budgets.md
+Primary Plan: ../exec-plans/completed/2026-03-21-1620-agent-evals-cost-budgets.md
 Source of Truth For: Standardized evaluation, token budget, and quality controls for agent-driven work in repositories created from this template.
-Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../QUALITY_SCORE.md, ../exec-plans/active/2026-03-21-1620-agent-evals-cost-budgets.md
+Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../QUALITY_SCORE.md, ../exec-plans/completed/2026-03-21-1620-agent-evals-cost-budgets.md
 ---
 
 # Agent Evals And Cost Budgets
@@ -56,7 +56,7 @@ The framework should feel lightweight enough for early-stage projects but struct
 ## Delivery Plan
 
 - Primary branch: `codex/agent-evals-cost-budgets`
-- Active plan: `../exec-plans/active/2026-03-21-1620-agent-evals-cost-budgets.md`
+- Active plan: `../exec-plans/completed/2026-03-21-1620-agent-evals-cost-budgets.md`
 - Expected PR or handoff: Shared eval contract, budget tracking commands, and example workflow documentation merged
 
 ## Validation Requirements
@@ -72,5 +72,5 @@ Launch with one reference workflow and one simple rubric. Expand coverage only a
 
 ## Linked Design Docs / Plans
 
-- Plan: [2026-03-21-1620-agent-evals-cost-budgets.md](../exec-plans/active/2026-03-21-1620-agent-evals-cost-budgets.md)
+- Plan: [2026-03-21-1620-agent-evals-cost-budgets.md](../exec-plans/completed/2026-03-21-1620-agent-evals-cost-budgets.md)
 

@@ -1,10 +1,10 @@
 ---
-Status: In Progress
+Status: Completed
 Owner: Engineering
 Last Reviewed: 2026-03-21
 Created At: 2026-03-21 16:00
 Started At: 2026-03-21 16:00
-Closed At: TBD
+Closed At: 2026-03-21 16:38
 Branch: codex/project-bootstrap-cli
 Source of Truth For: Execution plan for the project bootstrap CLI initiative.
 Related Docs: ../../product-specs/project-bootstrap-cli.md, ../../PLANS.md
@@ -63,8 +63,8 @@ The biggest risk is over-scaffolding and locking projects into defaults that are
 
 ## Outcome
 
-- Final status: `In Progress`
-- Validation evidence: `CLI MVP implemented with mode parsing, dry-run support, output-dir support, and unit tests pending final repo-wide validation`
+- Final status: `Completed`
+- Validation evidence: `Merged in main at 507b5d0; docs strict, readiness and tests passed.`
 - Follow-up debt: `None`
 
 ## Open Questions / Locked Assumptions

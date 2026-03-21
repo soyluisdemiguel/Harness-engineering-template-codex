@@ -3,9 +3,9 @@ Status: Active
 Owner: Product + Engineering
 Last Reviewed: 2026-03-21
 Primary Branch: codex/template-versioning-upgrades
-Primary Plan: ../exec-plans/active/2026-03-21-1610-template-versioning-upgrades.md
+Primary Plan: ../exec-plans/completed/2026-03-21-1610-template-versioning-upgrades.md
 Source of Truth For: How repositories created from this template track template versions and adopt upstream improvements safely.
-Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../exec-plans/active/2026-03-21-1610-template-versioning-upgrades.md
+Related Docs: index.md, ../PRODUCT_SENSE.md, ../../ARCHITECTURE.md, ../exec-plans/completed/2026-03-21-1610-template-versioning-upgrades.md
 ---
 
 # Template Versioning And Upgrades
@@ -58,7 +58,7 @@ The upgrade story should feel predictable and low-drama. Maintainers should see 
 ## Delivery Plan
 
 - Primary branch: `codex/template-versioning-upgrades`
-- Active plan: `../exec-plans/active/2026-03-21-1610-template-versioning-upgrades.md`
+- Active plan: `../exec-plans/completed/2026-03-21-1610-template-versioning-upgrades.md`
 - Expected PR or handoff: Version contract, release notes format, and upgrade assistant workflow merged
 
 ## Validation Requirements
@@ -79,4 +79,4 @@ Track rollout quality in autoresearch loops by logging:
 
 ## Linked Design Docs / Plans
 
-- Plan: [2026-03-21-1610-template-versioning-upgrades.md](../exec-plans/active/2026-03-21-1610-template-versioning-upgrades.md)
+- Plan: [2026-03-21-1610-template-versioning-upgrades.md](../exec-plans/completed/2026-03-21-1610-template-versioning-upgrades.md)
