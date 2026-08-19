@@ -11,3 +11,5 @@ autoresearch/improvement_costs.tsv
 autoresearch/quality_trend.tsv
 autoresearch/evals/last_eval.json
 autoresearch/evals/last_eval.tsv
+/_codex-wt-*/
+/_wt-*/

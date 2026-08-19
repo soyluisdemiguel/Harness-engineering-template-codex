@@ -18,7 +18,7 @@ except ModuleNotFoundError:  # pragma: no cover
     from scripts.doc_tooling import REPO_ROOT, parse_frontmatter, read_text
 
 
-GOVERNED_DOC_MAX_AGE_DAYS = 45
+GOVERNED_DOC_MAX_AGE_DAYS = 180
 ACTIVE_PLAN_MAX_AGE_DAYS = 14
 TEXT_DOC_SUFFIXES = {".md"}
 

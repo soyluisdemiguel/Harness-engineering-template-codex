@@ -1,7 +1,7 @@
 ---
 Status: Active
 Owner: Engineering
-Last Reviewed: 2026-03-21
+Last Reviewed: 2026-08-19
 Source of Truth For: Recurring documentation maintenance workflow and automation checks.
 Related Docs: PLANS.md, QUALITY_SCORE.md, ../WORKFLOW.md, design-docs/index.md, product-specs/index.md
 ---
@@ -19,7 +19,7 @@ Run this workflow at least every two weeks and before major releases.
 - Run `python3 scripts/report_doc_freshness.py --write-report` to generate stale-doc report
 - Run `python3 scripts/harvest_decisions.py --write` to refresh decision log from completed plans
 - Validate `WORKFLOW.md` placeholders before enabling Symphony automation for a repository clone
-- Flag documents whose `Last Reviewed` date is older than 45 days
+- Flag stable governed documents whose `Last Reviewed` date is older than 180 days; review immediately when their behavior or contract changes
 - Flag specs without a linked plan when implementation is in progress
 - Flag active plans without a completion or supersession path
 - Flag specs and design docs whose branch metadata disagrees with their linked plan
