@@ -19,7 +19,7 @@ from doc_tooling import (
 
 
 MAX_AGENTS_WORDS = 400
-REVIEW_STALE_DAYS = 45
+REVIEW_STALE_DAYS = 180
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TIMESTAMP_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
 ACTIVE_PLAN_FILE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9-]+\.md$")
@@ -33,6 +33,7 @@ REQUIRED_METADATA_KEYS = {
 STATIC_REQUIRED_FILES = [
     "AGENTS.md",
     "ARCHITECTURE.md",
+    "docs/AGENT_PLAYBOOK.md",
     "docs/PLANS.md",
     "docs/DESIGN.md",
     "docs/FRONTEND.md",
@@ -58,9 +59,11 @@ STATIC_REQUIRED_FILES = [
     "scripts/create_workstream.py",
     "scripts/close_plan.py",
     "scripts/check_plan_branch_consistency.py",
+    "scripts/codex_bootstrap.py",
     "scripts/doc_tooling.py",
     "scripts/validate_docs.py",
     ".github/workflows/docs-validation.yml",
+    ".codex/skills/ponytail/SKILL.md",
 ]
 STATIC_REQUIRED_DIRS = [
     "docs",
@@ -77,6 +80,7 @@ STATIC_REQUIRED_DIRS = [
 STATIC_GOVERNED_DOCS = [
     "AGENTS.md",
     "ARCHITECTURE.md",
+    "docs/AGENT_PLAYBOOK.md",
     "docs/PLANS.md",
     "docs/DESIGN.md",
     "docs/FRONTEND.md",

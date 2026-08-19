@@ -75,6 +75,12 @@ def main() -> int:
     )
     checks.append(
         run_command(
+            "template_version",
+            [sys.executable, "scripts/check_template_version.py"],
+        )
+    )
+    checks.append(
+        run_command(
             "score_gate",
             [sys.executable, "scripts/score_workflow_loop.py", "--min-score", str(args.min_score)],
         )
@@ -83,50 +89,8 @@ def main() -> int:
     if args.run_tests:
         checks.append(
             run_command(
-                "test_github_project_sync",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_github_project_sync.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_secret_hygiene",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_secret_hygiene.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_plan_branch_consistency",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_plan_branch_consistency.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_new_project",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_new_project.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_run_agent_eval",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_run_agent_eval.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_enforce_agent_budget",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_enforce_agent_budget.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_check_template_version",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_check_template_version.py", "-v"],
-            )
-        )
-        checks.append(
-            run_command(
-                "test_template_upgrade_advisor",
-                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_template_upgrade_advisor.py", "-v"],
+                "unit_tests",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
             )
         )
 
