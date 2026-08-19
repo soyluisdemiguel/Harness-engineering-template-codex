@@ -1,10 +1,10 @@
 ---
-Status: In Progress
+Status: Completed
 Owner: Engineering
 Last Reviewed: 2026-08-19
 Created At: 2026-08-19 10:59
 Started At: 2026-08-19 10:59
-Closed At: TBD
+Closed At: 2026-08-19 11:43
 Branch: agent/refresh-codex-engineering-harness
 Source of Truth For: Execution plan for the 0.2.0 Codex engineering harness refresh.
 Related Docs: ../../product-specs/template-versioning-upgrades.md, ../../AGENT_PLAYBOOK.md, ../../../WORKFLOW.md
@@ -68,8 +68,8 @@ Version `0.1.0` has strong docs governance, secret hygiene, budgets, autoresearc
 
 ## Outcome
 
-- Final status: `TBD`
-- Validation evidence: `TBD`
+- Final status: `Completed`
+- Validation evidence: `Local readiness gate and source harness audit passed; draft PR #10 created.`
 - Follow-up debt: `None`
 
 ## Open Questions / Locked Assumptions

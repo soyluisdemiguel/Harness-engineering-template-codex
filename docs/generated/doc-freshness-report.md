@@ -46,4 +46,4 @@ Metadata errors: 0
 | AGENTS.md | 0 | 180 | OK |
 | docs/AGENT_PLAYBOOK.md | 0 | 180 | OK |
 | docs/DOC_GARDENING.md | 0 | 180 | OK |
-| docs/exec-plans/active/2026-08-19-1059-harness-learnings-refresh.md | 0 | 14 | OK |
+| docs/exec-plans/completed/2026-08-19-1059-harness-learnings-refresh.md | 0 | 180 | OK |
